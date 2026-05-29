@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>La Vieille Cave, Algajola : pierrade et cave voûtée Place de l'Olmo</title>
+  <meta name="description" content="La Vieille Cave, Algajola. Pierrade signature, cave voûtée et terrasse sous les platanes Place de l'Olmo. Ouvert chaque soir 17h30 à 22h30. 04 95 60 70 09."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,300;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="./tailwind.css"/>
+  <style>
+    :root {
+      --bg:#F2E8D2; --ink:#1F1610; --ink-2:#7A5A3A; --accent:#D9461E; --line:#D9C7A3; --stone:#6B6259;
+    }
+    html,body{background:var(--bg);color:var(--ink);}
+    body{font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+    .font-display{font-family:'Cormorant Garamond',serif;}
+    .eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;}
+    h1.hero-h1{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(2.6rem,8vw,5.4rem);line-height:1.02;letter-spacing:-0.015em;}
+    .h2-display{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(1.7rem,4.2vw,2.6rem);line-height:1.1;letter-spacing:-0.01em;}
+    .lede{font-size:1.05rem;line-height:1.7;}
+    .italic-quill{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;}
+
+    /* Reveals robustes */
+    .js-ready [data-reveal]{opacity:0;transform:translateY(16px);animation:autoreveal .55s ease-out .15s forwards;}
+    @keyframes autoreveal{to{opacity:1;transform:translateY(0)}}
+
+    /* Hero scrim permanent */
+    .hero-scrim{
+      position:absolute;inset:0;pointer-events:none;
+      background:
+        radial-gradient(60% 45% at 50% 52%, rgba(15,10,6,.35) 0%, transparent 70%),
+        linear-gradient(180deg, rgba(15,10,6,.55) 0%, rgba(15,10,6,.18) 22%, transparent 45%, transparent 60%, rgba(15,10,6,.38) 85%, rgba(15,10,6,.78) 100%);
+    }
+    .hero-img{filter:brightness(.92) saturate(1.05) contrast(1.03);}
+    .hero-text > *{text-shadow:0 1px 2px rgba(0,0,0,.5),0 2px 18px rgba(0,0,0,.35);}
+
+    /* Chip horaire */
+    .chip{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem .85rem;border-radius:999px;font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);color:var(--ink);background:transparent;transition:all .3s ease;}
+    .chip.is-open{background:var(--accent);border-color:var(--accent);color:#FFF6E8;}
+    .chip .dot{width:.45rem;height:.45rem;border-radius:50%;background:var(--ink);}
+    .chip.is-open .dot{background:#FFF6E8;animation:pulseDot 1.6s ease-in-out infinite;}
+    @keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.45}}
+
+    /* Thermal stone */
+    .stone-wrap{position:relative;display:flex;align-items:center;justify-content:center;}
+    .stone-halo{position:absolute;inset:-40%;border-radius:50%;background:radial-gradient(circle, rgba(217,70,30,var(--halo,0)) 0%, rgba(217,70,30,0) 60%);transition:none;pointer-events:none;}
+
+    /* Disques pierrade */
+    .ember{position:relative;width:88px;height:88px;border-radius:50%;background:var(--line);box-shadow:inset 0 0 0 rgba(217,70,30,0);transition:background .8s ease, box-shadow .8s ease;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.6rem;color:var(--ink-2);}
+    .ember.is-hot{background:var(--accent);color:#FFF6E8;box-shadow:inset 0 0 60px rgba(255,180,90,.65),0 0 36px rgba(217,70,30,.45);animation:emberPulse 3.2s ease-in-out infinite;}
+    @keyframes emberPulse{0%,100%{box-shadow:inset 0 0 60px rgba(255,180,90,.6),0 0 30px rgba(217,70,30,.4)}50%{box-shadow:inset 0 0 80px rgba(255,210,140,.85),0 0 48px rgba(217,70,30,.65)}}
+
+    /* CTA */
+    .btn-primary{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.6rem;background:var(--accent);color:#FFF6E8;border-radius:999px;font-weight:600;letter-spacing:.04em;transition:transform .25s ease,box-shadow .25s ease;}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(217,70,30,.45);}
+    .btn-outline{display:inline-flex;align-items:center;gap:.5rem;padding:1rem 1.5rem;border:1px solid currentColor;border-radius:999px;font-weight:600;letter-spacing:.04em;transition:background .2s ease,color .2s ease;}
+    .btn-outline:hover{background:var(--ink);color:var(--bg);}
+
+    /* Galerie strip */
+    .strip{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:1rem;}
+    .strip::-webkit-scrollbar{height:6px;}
+    .strip::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px;}
+    .strip > figure{flex:0 0 78%;max-width:380px;scroll-snap-align:start;}
+    @media(min-width:768px){.strip > figure{flex:0 0 32%;}}
+
+    /* Anchors */
+    section{scroll-margin-top:80px;}
+
+    a.nav-link{position:relative;}
+    a.nav-link::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .3s ease;}
+    a.nav-link:hover::after{transform:scaleX(1);}
+
+    /* Maps frame */
+    .maps-frame{border:1px solid var(--line);border-radius:18px;overflow:hidden;}
+  </style>
+</head>
+<body class="antialiased">
+
+<!-- NAV -->
+<header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-bg/85 border-b border-line">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-4">
+    <a href="#top" class="font-display text-xl md:text-2xl font-semibold tracking-tight">La Vieille Cave</a>
+    <nav class="hidden lg:flex items-center gap-8 text-sm">
+      <a class="nav-link" href="#pierrade">Pierrade</a>
+      <a class="nav-link" href="#cave">Cave</a>
+      <a class="nav-link" href="#carte">Carte</a>
+      <a class="nav-link" href="#infos">Réserver</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <span id="open-chip" class="chip"><span class="dot"></span><span id="open-chip-label">Ouvre à 17h30</span></span>
+      <a href="tel:+33495607009" class="hidden md:inline-flex btn-primary text-sm" style="padding:.55rem 1rem;">04 95 60 70 09</a>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="pt-16">
+
+  <!-- HERO -->
+  <section class="relative min-h-[92vh] overflow-hidden">
+    <img id="hero-image" class="hero-img absolute inset-0 w-full h-full object-cover" src="./assets/images/pierrade-ta.jpg" alt="Pierrade en cours sur pierre volcanique chaude, La Vieille Cave Algajola" loading="eager" fetchpriority="high"/>
+    <div class="hero-scrim"></div>
+
+    <!-- Stone glow SVG -->
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+      <div class="stone-wrap" style="width:min(62vw,520px);aspect-ratio:1;">
+        <div class="stone-halo" style="--halo:0;"></div>
+        <svg id="stone-svg" viewBox="0 0 200 200" class="relative w-full h-full opacity-90">
+          <defs>
+            <radialGradient id="stoneGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#6B6259" id="stoneStop0"/>
+              <stop offset="100%" stop-color="#3a342f" id="stoneStop1"/>
+            </radialGradient>
+          </defs>
+          <circle id="stone-circle" cx="100" cy="100" r="78" fill="url(#stoneGrad)" stroke="rgba(0,0,0,.35)" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="hero-text relative z-10 max-w-6xl mx-auto px-5 md:px-8 pt-20 md:pt-32 pb-28 text-white" style="color:#fff;">
+      <p class="eyebrow" style="color:#FFE7B8;" data-reveal>Algajola, Place de l'Olmo, soir uniquement</p>
+      <h1 class="hero-h1 mt-5 max-w-3xl" data-reveal>On dîne autour d'une pierre chaude.</h1>
+      <p class="lede mt-6 max-w-xl text-white/90" data-reveal>Cave voûtée en pierres taillées, terrasse sous les platanes, et au centre de la table une pierre volcanique qui grésille. Le rituel du soir, à Algajola.</p>
+      <div class="mt-8 flex flex-wrap gap-3" data-reveal>
+        <a href="tel:+33495607009" class="btn-primary">04 95 60 70 09</a>
+        <a href="#cave" class="btn-outline" style="color:#fff;border-color:#fff;">Découvrir la cave</a>
+      </div>
+
+      <div class="mt-12 flex items-center gap-4" data-reveal>
+        <span style="background:rgba(15,10,6,.42);backdrop-filter:blur(4px);color:#fff;padding:.55rem 1rem;border-radius:999px;font-size:.82rem;font-weight:600;letter-spacing:.04em;">★ 4,6 / 5 sur 909 avis Google</span>
+        <span style="background:rgba(15,10,6,.42);backdrop-filter:blur(4px);color:#fff;padding:.55rem 1rem;border-radius:999px;font-size:.82rem;font-weight:600;letter-spacing:.04em;">N°2 sur 14, TripAdvisor</span>
+      </div>
+    </div>
+
+    <!-- Horloge crépusculaire -->
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-white">
+      <svg id="dusk-arc" width="140" height="80" viewBox="0 0 140 80" fill="none">
+        <path d="M10 70 A60 60 0 0 1 130 70" stroke="rgba(255,231,184,.35)" stroke-width="3" stroke-linecap="round"/>
+        <path id="dusk-path" d="M10 70 A60 60 0 0 1 130 70" stroke="#D9461E" stroke-width="3" stroke-linecap="round" stroke-dasharray="190" stroke-dashoffset="190"/>
+        <circle id="dusk-dot" cx="130" cy="70" r="3" fill="#FFE7B8" opacity="0"/>
+      </svg>
+      <span id="dusk-label" class="eyebrow text-[0.72rem]" style="color:#FFE7B8;text-shadow:0 1px 2px rgba(0,0,0,.55);">Service à 17h30</span>
+    </div>
+  </section>
+
+  <!-- LEDE -->
+  <section class="py-24 md:py-32 px-5 md:px-8">
+    <div class="max-w-3xl mx-auto text-center">
+      <p class="eyebrow text-ink-2" data-reveal>Soir après soir, depuis des années</p>
+      <p class="mt-6 italic-quill text-2xl md:text-3xl leading-snug text-ink" data-reveal>Une cave voûtée en pierres taillées, une terrasse sous les platanes de l'Olmo, et au centre de la table une pierre volcanique qui grésille.</p>
+    </div>
+  </section>
+
+  <!-- PIERRADE / RITUEL -->
+  <section id="pierrade" class="py-20 md:py-28 px-5 md:px-8 border-t border-line">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-accent" data-reveal>Le rituel</p>
+        <h2 class="h2-display mt-3" data-reveal>Trois temps, une seule pierre.</h2>
+        <p class="lede mt-5 text-ink-2 max-w-xl" data-reveal>La pierrade maison, viandes ou poissons, cuit sous vos yeux. Vous saisissez à votre rythme, vous partagez, la pierre garde sa chaleur jusqu'au dessert.</p>
+      </div>
+
+      <div class="mt-16 grid gap-12 md:gap-16">
+        <article class="grid md:grid-cols-[auto,1fr,1fr] items-center gap-8 md:gap-12" data-reveal>
+          <div class="ember js-ember">01</div>
+          <div>
+            <h3 class="font-display text-2xl md:text-3xl font-semibold">La pierre chauffe à 400°.</h3>
+            <p class="lede mt-3 text-ink-2 max-w-md">Avant votre arrivée, la pierre volcanique noire monte lentement en température. À table, elle grésille déjà.</p>
+          </div>
+          <figure class="aspect-[4/3] overflow-hidden rounded-lg border border-line">
+            <img src="./assets/images/menu-ta.jpg" alt="Spécialité pierrade poisson et viande, La Vieille Cave" class="w-full h-full object-cover" loading="lazy"/>
+          </figure>
+        </article>
+
+        <article class="grid md:grid-cols-[auto,1fr,1fr] items-center gap-8 md:gap-12" data-reveal>
+          <div class="ember js-ember">02</div>
+          <div>
+            <h3 class="font-display text-2xl md:text-3xl font-semibold">Vous saisissez.</h3>
+            <p class="lede mt-3 text-ink-2 max-w-md">Bœuf, veau, poulet, gambas, poisson : chaque pièce est posée sur la pierre. Quelques secondes par face, à votre goût.</p>
+          </div>
+          <figure class="aspect-[4/3] overflow-hidden rounded-lg border border-line">
+            <img src="./assets/images/plat-agneau-ta.jpg" alt="Côte d'agneau et pommes de terre rôties" class="w-full h-full object-cover" loading="lazy"/>
+          </figure>
+        </article>
+
+        <article class="grid md:grid-cols-[auto,1fr,1fr] items-center gap-8 md:gap-12" data-reveal>
+          <div class="ember js-ember">03</div>
+          <div>
+            <h3 class="font-display text-2xl md:text-3xl font-semibold">Vous partagez.</h3>
+            <p class="lede mt-3 text-ink-2 max-w-md">Sauces maison, charcuterie corse, fromages locaux et un verre de vin de l'île. La pierre tient chaud le temps qu'il faut.</p>
+          </div>
+          <figure class="aspect-[4/3] overflow-hidden rounded-lg border border-line">
+            <img src="./assets/images/salle-cave-ta.jpg" alt="Convive avec poisson grillé en salle, La Vieille Cave" class="w-full h-full object-cover" loading="lazy"/>
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAVE & OLMO -->
+  <section id="cave" class="py-20 md:py-28 px-5 md:px-8 border-t border-line">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-accent" data-reveal>Deux salles</p>
+        <h2 class="h2-display mt-3" data-reveal>La cave et l'Olmo.</h2>
+      </div>
+
+      <div class="mt-14 grid md:grid-cols-12 gap-6 md:gap-10 items-end">
+        <figure class="md:col-span-7" data-reveal>
+          <div class="aspect-[4/5] md:aspect-[3/4] overflow-hidden rounded-lg border border-line">
+            <img src="./assets/images/hero-vieille-cave-gmaps.jpg" alt="Salle voûtée en pierres taillées, lumières chaudes" class="w-full h-full object-cover" loading="lazy"/>
+          </div>
+          <figcaption class="italic-quill text-ink-2 mt-4 text-lg">À l'intérieur, la cave médiévale en pierres apparentes, ses voûtes basses et ses lumières dorées.</figcaption>
+        </figure>
+
+        <figure class="md:col-span-5 md:translate-y-12" data-reveal>
+          <div class="aspect-[4/5] overflow-hidden rounded-lg border border-line">
+            <img src="./assets/images/devanture-vieille-cave-ta.jpg" alt="Terrasse couverte sous platanes, Place de l'Olmo Algajola" class="w-full h-full object-cover" loading="lazy"/>
+          </div>
+          <figcaption class="italic-quill text-ink-2 mt-4 text-lg">Dehors, la terrasse couverte, les nappes blanches et le murmure des platanes de l'Olmo.</figcaption>
+        </figure>
+      </div>
+
+      <p class="italic-quill text-ink-2 text-xl md:text-2xl mt-16 max-w-2xl" data-reveal>Deux salles, deux saisons d'une même soirée.</p>
+    </div>
+  </section>
+
+  <!-- CARTE -->
+  <section id="carte" class="py-20 md:py-28 px-5 md:px-8 border-t border-line">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-accent" data-reveal>Trois fenêtres sur la carte</p>
+        <h2 class="h2-display mt-3" data-reveal>Trois assiettes du soir.</h2>
+        <p class="lede mt-5 text-ink-2 max-w-xl" data-reveal>Une entrée, une viande, un dessert. La carte du soir évolue avec la saison et les arrivages, le téléphone reste la meilleure façon d'en savoir plus.</p>
+      </div>
+
+      <div class="mt-14 grid md:grid-cols-3 gap-8">
+        <article data-reveal>
+          <figure class="aspect-square overflow-hidden border border-line rounded-md">
+            <img src="./assets/images/interieur-voute-ta.jpg" alt="Tarte feuilletée artichauts et légumes" class="w-full h-full object-cover" loading="lazy"/>
+          </figure>
+          <p class="eyebrow text-ink-2 mt-5">Entrée</p>
+          <h3 class="font-display text-2xl font-semibold mt-2">Feuilletés d'artichauts et légumes du jardin.</h3>
+        </article>
+
+        <article data-reveal>
+          <figure class="aspect-square overflow-hidden border border-line rounded-md">
+            <img src="./assets/images/plat-agneau-ta.jpg" alt="Agneau en cocotte, pommes de terre rôties" class="w-full h-full object-cover" loading="lazy"/>
+          </figure>
+          <p class="eyebrow text-ink-2 mt-5">Plat</p>
+          <h3 class="font-display text-2xl font-semibold mt-2">Agneau en cocotte, pommes de terre rôties.</h3>
+        </article>
+
+        <article data-reveal>
+          <figure class="aspect-square overflow-hidden border border-line rounded-md">
+            <img src="./assets/images/terrasse-ta-01.jpg" alt="Fondant chocolat, crème anglaise" class="w-full h-full object-cover" loading="lazy"/>
+          </figure>
+          <p class="eyebrow text-ink-2 mt-5">Dessert</p>
+          <h3 class="font-display text-2xl font-semibold mt-2">Fondant chocolat sur crème anglaise.</h3>
+        </article>
+      </div>
+
+      <p class="mt-12 italic-quill text-lg text-ink-2" data-reveal>Pour la carte complète du soir, demandez nous au <a href="tel:+33495607009" class="text-accent font-semibold not-italic">04 95 60 70 09</a>.</p>
+    </div>
+  </section>
+
+  <!-- GALERIE STRIP -->
+  <section class="py-20 md:py-28 px-5 md:px-8 border-t border-line">
+    <div class="max-w-6xl mx-auto">
+      <p class="eyebrow text-accent" data-reveal>Au fil des tables</p>
+      <h2 class="h2-display mt-3" data-reveal>Galerie du soir.</h2>
+    </div>
+    <div class="max-w-7xl mx-auto mt-10 px-5 md:px-8">
+      <div class="strip" data-reveal>
+        <figure>
+          <div class="aspect-[4/5] overflow-hidden border border-line rounded-md">
+            <img src="./assets/images/salle-cave-ta.jpg" alt="Convive avec poisson grillé en salle" class="w-full h-full object-cover" loading="lazy"/>
+          </div>
+        </figure>
+        <figure>
+          <div class="aspect-[4/5] overflow-hidden border border-line rounded-md">
+            <img src="./assets/images/plat-ta-01.jpg" alt="Devanture pierrade signalétique" class="w-full h-full object-cover" loading="lazy"/>
+          </div>
+        </figure>
+        <figure>
+          <div class="aspect-[4/5] overflow-hidden border border-line rounded-md">
+            <img src="./assets/images/plat-ta-02.jpg" alt="Ambiance soir, table dressée" class="w-full h-full object-cover" loading="lazy"/>
+          </div>
+        </figure>
+        <figure>
+          <div class="aspect-[4/5] overflow-hidden border border-line rounded-md">
+            <img src="./assets/images/plat-ta-05.jpg" alt="Plat complémentaire La Vieille Cave" class="w-full h-full object-cover" loading="lazy"/>
+          </div>
+        </figure>
+        <figure>
+          <div class="aspect-[4/5] overflow-hidden border border-line rounded-md">
+            <img src="./assets/images/ambiance-ta.jpg" alt="Ambiance La Vieille Cave" class="w-full h-full object-cover" loading="lazy"/>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOIX DES CONVIVES -->
+  <section class="py-24 md:py-32 px-5 md:px-8 border-t border-line">
+    <div class="max-w-3xl mx-auto text-center">
+      <p class="eyebrow text-ink-2" data-reveal>Voix des convives</p>
+      <blockquote class="italic-quill text-2xl md:text-4xl leading-snug text-ink mt-8" data-reveal>« Le cadre de la cave voûtée est magique le soir, lumières tamisées et pierres apparentes. »</blockquote>
+      <p class="mt-6 text-sm text-ink-2" data-reveal>Convive, TripAdvisor</p>
+
+      <div class="mt-14 flex flex-wrap justify-center items-baseline gap-x-10 gap-y-4" data-reveal>
+        <div>
+          <span class="font-display text-6xl md:text-7xl font-semibold text-accent">4,6</span>
+          <span class="font-display text-3xl text-ink-2"> / 5</span>
+          <p class="eyebrow text-ink-2 mt-1">Note Google</p>
+        </div>
+        <div>
+          <span class="font-display text-6xl md:text-7xl font-semibold text-accent">909</span>
+          <p class="eyebrow text-ink-2 mt-1">Avis Google</p>
+        </div>
+        <div>
+          <span class="font-display text-6xl md:text-7xl font-semibold text-accent">N°2</span>
+          <p class="eyebrow text-ink-2 mt-1">sur 14, TripAdvisor</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFOS / RÉSERVER -->
+  <section id="infos" class="py-20 md:py-28 px-5 md:px-8 border-t border-line">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-start">
+      <div>
+        <p class="eyebrow text-accent" data-reveal>Réserver</p>
+        <h2 class="h2-display mt-3" data-reveal>Ce soir, autour de la pierre.</h2>
+        <p class="lede mt-5 text-ink-2 max-w-md" data-reveal>La réservation se fait par téléphone. Le service du soir commence à 17h30 et se prolonge jusqu'à 22h30, sept jours sur sept en saison.</p>
+
+        <div class="mt-10 space-y-6" data-reveal>
+          <div>
+            <p class="eyebrow text-ink-2">Téléphone</p>
+            <a href="tel:+33495607009" class="font-display text-4xl md:text-5xl font-semibold text-accent block mt-2">04 95 60 70 09</a>
+          </div>
+          <div>
+            <p class="eyebrow text-ink-2">Adresse</p>
+            <p class="mt-2 text-lg">3 Place de l'Olmo, 20220 Algajola</p>
+          </div>
+          <div>
+            <p class="eyebrow text-ink-2">Horaires</p>
+            <p id="hours-line" class="mt-2 text-lg">Ce soir : ouvert de 17h30 à 22h30.</p>
+            <p class="text-sm text-ink-2 mt-1">Tous les soirs, lundi au dimanche.</p>
+          </div>
+        </div>
+
+        <div class="mt-10 flex flex-wrap gap-3" data-reveal>
+          <a href="tel:+33495607009" class="btn-primary">Appeler maintenant</a>
+          <a href="https://www.google.com/maps/?q=42.6085948,8.8618161" target="_blank" rel="noopener" class="btn-outline">Itinéraire</a>
+        </div>
+      </div>
+
+      <div data-reveal>
+        <div class="maps-frame">
+          <iframe src="https://maps.google.com/maps?q=42.6085948,8.8618161&z=16&output=embed" width="100%" height="460" style="border:0;display:block;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Plan La Vieille Cave Algajola"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t border-line py-14 px-5 md:px-8">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-end">
+    <div>
+      <p class="font-display text-4xl md:text-5xl font-semibold leading-none">La Vieille Cave</p>
+      <p class="italic-quill text-ink-2 mt-3 text-lg">Algajola, Place de l'Olmo. Soir uniquement.</p>
+    </div>
+    <div class="text-sm text-ink-2 md:text-right space-y-1">
+      <p>Site réalisé par SpeedPost.fr (WebAgentic Builder).</p>
+      <p><a href="mailto:contact@speedpost.fr" class="underline hover:text-ink">contact@speedpost.fr</a></p>
+      <p><a href="https://webagentic.speedpost.fr" class="underline hover:text-ink">webagentic.speedpost.fr</a></p>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  document.documentElement.classList.add('js-ready');
+
+  import { animate, inView, scroll } from 'https://cdn.jsdelivr.net/npm/motion@10.18.0/+esm';
+  import Lenis from 'https://cdn.jsdelivr.net/npm/lenis@1.1.13/+esm';
+
+  const lenis = new Lenis({ duration: 1.2 });
+  function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+
+  // Anchor smoothing
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        const el = document.querySelector(id);
+        if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -64 }); }
+      }
+    });
+  });
+
+  // Reveals
+  inView('[data-reveal]', el => {
+    animate(el, { opacity:[0,1], transform:['translateY(16px)','translateY(0)'] },
+            { duration:0.5, easing:[0.22,0.65,0.2,1] });
+  }, { margin: '0px 0px -10% 0px' });
+
+  // Hero parallax
+  const hero = document.querySelector('#hero-image');
+  if (hero) {
+    scroll(animate(hero, { transform:['translateY(0)','translateY(8%)'] }),
+           { target: hero, offset:['start start','end start'] });
+  }
+
+  // Thermal stone glow scroll-driven
+  const stop0 = document.getElementById('stoneStop0');
+  const stop1 = document.getElementById('stoneStop1');
+  const halo = document.querySelector('.stone-halo');
+  function lerp(a,b,t){return a+(b-a)*t;}
+  function hexToRgb(h){const v=parseInt(h.slice(1),16);return [v>>16&255,v>>8&255,v&255];}
+  function rgb(c){return `rgb(${c.map(Math.round).join(',')})`;}
+  const cold0 = hexToRgb('#6B6259'), hot0 = hexToRgb('#FFB060');
+  const cold1 = hexToRgb('#3a342f'), hot1 = hexToRgb('#D9461E');
+  function updateStone(){
+    const y = window.scrollY;
+    const t = Math.max(0, Math.min(1, y/800));
+    const c0 = cold0.map((v,i)=>lerp(v,hot0[i],t));
+    const c1 = cold1.map((v,i)=>lerp(v,hot1[i],t));
+    if (stop0) stop0.setAttribute('stop-color', rgb(c0));
+    if (stop1) stop1.setAttribute('stop-color', rgb(c1));
+    if (halo) halo.style.setProperty('--halo', (t*0.55).toFixed(3));
+  }
+  updateStone();
+  window.addEventListener('scroll', updateStone, { passive:true });
+
+  // Embers : trigger on inView
+  inView('.js-ember', el => {
+    const idx = Array.from(document.querySelectorAll('.js-ember')).indexOf(el);
+    setTimeout(() => el.classList.add('is-hot'), idx * 600);
+  }, { margin: '0px 0px -20% 0px' });
+
+  // Horloge crépusculaire + chip
+  function updateClock(){
+    const now = new Date();
+    const h = now.getHours();
+    const m = now.getMinutes();
+    const minutes = h*60 + m;
+    const open = 17*60 + 30;
+    const close = 22*60 + 30;
+    const path = document.getElementById('dusk-path');
+    const dot = document.getElementById('dusk-dot');
+    const label = document.getElementById('dusk-label');
+    const chip = document.getElementById('open-chip');
+    const chipLabel = document.getElementById('open-chip-label');
+    const total = 190;
+
+    let progress = 0, isOpen = false;
+    if (minutes >= open && minutes <= close) {
+      progress = 1; isOpen = true;
+    } else if (minutes < open) {
+      // start filling 4h before opening
+      const start = open - 4*60;
+      progress = Math.max(0, Math.min(1, (minutes - start) / (open - start)));
+    } else {
+      progress = 1;
+    }
+    if (path) path.setAttribute('stroke-dashoffset', String(total * (1 - progress)));
+    if (dot) dot.setAttribute('opacity', isOpen ? '1' : '0');
+
+    if (chip && chipLabel) {
+      if (isOpen) {
+        chip.classList.add('is-open');
+        chipLabel.textContent = 'Ouvert ce soir';
+        if (label) label.textContent = 'Ouvert jusqu’a 22h30';
+      } else if (minutes < open) {
+        chip.classList.remove('is-open');
+        chipLabel.textContent = 'Ouvre a 17h30';
+        if (label) label.textContent = 'Service a 17h30';
+      } else {
+        chip.classList.remove('is-open');
+        chipLabel.textContent = 'Reouvre demain a 17h30';
+        if (label) label.textContent = 'Reouvre demain a 17h30';
+      }
+    }
+
+    const hoursLine = document.getElementById('hours-line');
+    if (hoursLine) {
+      if (isOpen) hoursLine.textContent = 'Ce soir : ouvert maintenant, jusqu’a 22h30.';
+      else if (minutes < open) hoursLine.textContent = 'Ce soir : ouverture a 17h30, fermeture a 22h30.';
+      else hoursLine.textContent = 'Service termine. Reouverture demain a 17h30.';
+    }
+  }
+  updateClock();
+  setInterval(updateClock, 60000);
+</script>
+
+</body>
+</html>
